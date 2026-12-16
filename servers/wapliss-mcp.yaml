@@ -1,0 +1,64 @@
+id: wapliss-mcp
+name: Wapliss WhatsApp
+category: communication
+
+description: Hosted WhatsApp MCP server. Read, summarize and send messages from your own WhatsApp in Claude, ChatGPT, Gemini or any MCP client.
+
+long_description: |
+  Wapliss connects an AI assistant to the user's own WhatsApp account. The user
+  links the number once by scanning a QR code (like WhatsApp Web) and authorizes
+  the assistant with OAuth; nothing has to be installed or kept running.
+  The assistant can list, search and read chats and groups in order, see the
+  latest incoming and outgoing messages, read transcribed voice notes and photo
+  descriptions, and send text, images, documents, audio, video, locations,
+  contact cards and polls. Send tools are annotated as destructive, so clients
+  ask the user before sending. Free plan (1 number, 3 chats, 7 days of history);
+  Pro US$7/month. Listed in the official MCP Registry as
+  io.github.proteuscrypto/wapliss. Not affiliated with WhatsApp or Meta.
+
+maintainer:
+  name: NetDigitalTech LLC
+  github: proteuscrypto
+  website: wapliss.com
+
+authentication:
+  type: oauth2
+  provider: custom
+  instructions: |
+    1. Create a free account at https://wapliss.com
+    2. Link WhatsApp: on the phone open WhatsApp > Settings > Linked devices > Link a device and scan the QR code at https://wapliss.com/app/connect
+    3. Add https://wapliss.com/mcp/v1 as a remote MCP server (Streamable HTTP) in your client
+    4. Approve access in the browser (OAuth 2.1 with dynamic client registration and PKCE). Clients without OAuth can use a personal API key as "Authorization: Bearer wp_live_..."
+
+endpoints:
+  production: https://wapliss.com/mcp/v1
+
+capabilities:
+  - id: chats.read
+    name: Read chats and groups
+    description: List and search conversations and read a chat or group history in order (get_chats, get_chat_history, get_message, get_group)
+  - id: messages.latest
+    name: Latest activity
+    description: Latest incoming and outgoing messages across all chats, with voice note transcriptions and photo descriptions
+  - id: messages.send
+    name: Send messages
+    description: Send text, images, documents, audio, video, locations, contact cards and polls, and forward messages, with user confirmation
+  - id: account.status
+    name: Account status
+    description: Plan, linked number, today's usage and limits (get_account_status)
+
+tags:
+  - whatsapp
+  - messaging
+  - chat
+  - oauth
+  - streamable-http
+  - hosted
+  - remote
+
+verification:
+  status: pending
+  tested_date: "2026-12-16T00:00:00Z"
+  security_audit: false
+
+featured: false
